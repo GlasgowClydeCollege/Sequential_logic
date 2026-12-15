@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Interactive sequential logic simulations and breadboard practical labs.">
+  <title>Practical Labs | Sequential Logic</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="labs.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <div class="brand"><span class="brand-title">Glasgow Clyde College</span><span class="brand-subtitle">HND Electronic Engineering &bull; Learning resources</span></div>
+    <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="notes.html">Student notes</a><a href="labs.html" aria-current="page">Practical labs</a><a href="quiz.html">Quizzes</a></nav>
+  </div></header>
+  <main id="main" class="container content article-page">
+    <span class="badge">Design &bull; Simulate &bull; Build &bull; Test</span>
+    <h1>Sequential logic labs</h1>
+    <p class="lead">Predict each result before using the interactive models. Then build and test your design under your lecturer's supervision.</p>
+    <nav class="contents" aria-label="On this page"><a href="#preparation">Preparation</a><a href="#latch">1. SR latch</a><a href="#flipflop">2. Clocked devices</a><a href="#generator">3. Generator</a><a href="#shift">4. Shift register</a><a href="#detector">5. Detector</a></nav>
+    <noscript><div class="notice"><strong>JavaScript is required for the simulations.</strong><p>The lab instructions remain available without it.</p></div></noscript>
+    <section id="preparation">
+      <h2>Before you begin</h2>
+      <p>These are ideal digital models, not electrical or timing simulators: they do not model propagation delay, setup/hold violations, switch bounce, metastability, loading, power-up state or component faults. Use suitable circuit-simulation software if your lecturer requires electrical simulation or waveform evidence.</p>
+      <div class="callout"><strong>Equipment and safety:</strong> Use a regulated, current-limited 5 V supply, breadboard, suitable 74HC logic ICs, jumper wires, resistors, a 100 nF supply decoupling capacitor per IC, and a logic probe or oscilloscope. Use a debounced clock or a logic-level clock source. Confirm the specific manufacturer's datasheet, supply limits and pinout. Switch power off before rewiring; tie unused inputs to defined levels and never short outputs. Ask your lecturer before powering a circuit.</div>
+      <p>Record a prediction, observed simulation result and physical measurement for each test. Identify differences and repeat the test after correcting wiring. Document a pin-assigned schematic, reset conditions and instrument settings.</p>
+    </section>
+
+    <section id="latch">
+      <span class="eyebrow">LAB 01 &bull; LEVEL-SENSITIVE MEMORY</span><h2>Build and investigate an SR latch</h2>
+      <p><strong>Objective:</strong> distinguish set, reset, hold and the forbidden input condition for an active-high NOR latch.</p>
+      <div class="simulator" id="latch-sim">
+        <h3>Interactive NOR latch</h3><p>Change both inputs and apply them. The initial state is unknown until set or reset.</p>
+        <div class="controls"><label>S <select id="latch-s"><option>0</option><option>1</option></select></label><label>R <select id="latch-r"><option>0</option><option>1</option></select></label><button type="button" id="latch-apply">Apply inputs</button><button type="button" class="secondary" id="latch-reset">Restart</button></div>
+        <p class="sim-result" id="latch-result" role="status" aria-live="polite">Q = unknown. Apply set or reset.</p>
+      </div>
+      <ol class="prose-list"><li>Draw the two-gate feedback circuit shown in the <a href="notes.html#latches">notes</a> and predict the four input combinations.</li><li>Set the latch, return to 00 and confirm it holds. Reset it and repeat. Apply 11 and then 00; explain why the final state cannot be guaranteed.</li><li>On a 74HC02, use gate 1 (inputs pins 2 and 3, output pin 1) and gate 2 (inputs pins 5 and 6, output pin 4). Connect output 1 to input 6, and output 4 to input 3. R goes to pin 2; S goes to pin 5. Connect pin 14 to +5 V and pin 7 to ground. Verify against your actual part's datasheet.</li><li>For each input, use a 10 kΩ pull-down resistor to ground and a momentary switch to +5 V; tie inputs of both unused gates to defined levels. Probe pins 1 and 4; record S, R, Q and /Q. Demonstrate hold after both set and reset. Do not rely on the state after the forbidden condition.</li></ol>
+      <p><strong>Challenge:</strong> Explain why active-low NAND latch input combinations differ from those of the NOR latch.</p>
+    </section>
+
+    <section id="flipflop">
+      <span class="eyebrow">LAB 02 &bull; EDGE-TRIGGERED MEMORY</span><h2>Investigate D and JK flip-flops</h2>
+      <p><strong>Objective:</strong> relate an input sampled at a rising edge to the next state; investigate JK hold, set, reset and toggle.</p>
+      <div class="simulator" id="ff-sim">
+        <h3>Interactive flip-flop</h3><p>Set inputs, then press the clock button to generate one ideal rising edge.</p>
+        <div class="controls"><label>Device <select id="ff-type"><option value="D">D flip-flop</option><option value="JK">JK flip-flop</option></select></label><label>D <select id="ff-d"><option>0</option><option>1</option></select></label><label>J <select id="ff-j"><option>0</option><option>1</option></select></label><label>K <select id="ff-k"><option>0</option><option>1</option></select></label><button type="button" id="ff-clock">Clock ↑</button><button type="button" class="secondary" id="ff-reset">Reset Q to 0</button></div>
+        <p class="sim-result" id="ff-result" role="status" aria-live="polite">Q = 0. No clock edges yet.</p>
+      </div>
+      <ol class="prose-list"><li>Predict Q after D = 1 is applied with no clock, then after a rising edge. Test both. Repeat with D = 0. Inputs for the unselected device have no effect.</li><li>Select JK, reset Q and test 00, 10, 11, 11 and 01 at successive edges. Record each initial state and result. Derive the excitation requirements for 0 &rarr; 1 and 1 &rarr; 0.</li><li>For a physical D example use one half of a 74HC74: +5 V pin 14, ground pin 7, D pin 2, clock pin 3, Q pin 5 and /Q pin 6. Keep active-low /PRE pin 4 high; connect /CLR pin 1 to +5 V through a 10 kΩ pull-up and use a momentary switch from /CLR to ground for reset. Tie the unused flip-flop's inputs to defined levels as specified by its datasheet.</li><li>Connect D to a biased switch and clock to a suitable debounced 0&ndash;5 V clock source. Observe D, clock and Q; record changes at rising edges. Compare with the simulation and identify any delay or bounce.</li></ol>
+      <p><strong>Challenge:</strong> Explain why this ideal model cannot demonstrate setup or hold violations.</p>
+    </section>
+
+    <section id="generator">
+      <span class="eyebrow">LAB 03 &bull; SEQUENCE GENERATION</span><h2>Design a two-bit sequence generator</h2>
+      <p><strong>Specification:</strong> after reset to 00, generate 00 &rarr; 01 &rarr; 11 &rarr; 10 &rarr; 00, repeating on rising edges. Q<sub>1</sub> is the left bit.</p>
+      <div class="simulator">
+        <h3>Interactive generator</h3><div class="controls"><button type="button" id="gen-clock">Clock ↑</button><button type="button" class="secondary" id="gen-reset">Reset to 00</button></div>
+        <p class="sim-result" id="gen-result" role="status" aria-live="polite">Q₁Q₀ = 00. No clock edges yet.</p><p class="history" id="gen-history">States: 00</p>
+      </div>
+      <ol class="prose-list"><li>Draw the state diagram and complete a four-row table. Since D = Q<sup>+</sup>, use a Karnaugh map for each D input and verify D<sub>1</sub> = Q<sub>0</sub>, D<sub>0</sub> = /Q<sub>1</sub>.</li><li>Step through at least eight edges in the model. Compare each next state with your table. Reset mid-sequence and verify the restart state.</li><li>Build with a 74HC74: use the first flip-flop as Q<sub>0</sub> and the second as Q<sub>1</sub>. Connect pin 5 (Q<sub>0</sub>) to pin 12 (D<sub>1</sub>); pin 8 (/Q<sub>1</sub>) to pin 2 (D<sub>0</sub>); and clock pins 3 and 11 together. Connect +5 V to pin 14 and ground to pin 7. Tie /PRE pins 4 and 10 high; join /CLR pins 1 and 13, connect them to +5 V through a 10 kΩ pull-up and use a momentary switch to ground for reset.</li><li>Use the shared debounced clock and monitor Q<sub>0</sub> at pin 5 and Q<sub>1</sub> at pin 9. Record two full cycles against your predicted table. Verify pinouts and reset characteristics against the actual part.</li></ol>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 280" role="img" aria-labelledby="gen-title gen-desc">
+          <title id="gen-title">Two D flip-flop sequence generator</title><desc id="gen-desc">Q0 feeds D1; inverted Q1 feeds D0; a common clock drives both flip-flops. Active-low preset and clear are shown separately in the lab wiring instructions.</desc>
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="200" y="65" width="125" height="130"/><rect x="465" y="65" width="125" height="130"/>
+            <path d="M325 100H465 M590 100H690 M600 145H650V30H125V100H200 M80 230H420 M160 230V160H200 M420 230V160H465 M200 153L210 160L200 167 M465 153L475 160L465 167"/>
+            <circle cx="595" cy="145" r="5"/>
+            <circle cx="160" cy="230" r="3" fill="currentColor"/>
+          </g>
+          <g fill="currentColor" font-family="system-ui" font-size="17"><text x="215" y="104">D</text><text x="275" y="104">Q₀</text><text x="480" y="104">D</text><text x="540" y="104">Q₁</text><text x="534" y="151">/Q₁</text><text x="215" y="187">FF0</text><text x="480" y="187">FF1</text><text x="35" y="236">CLK</text></g>
+        </svg><figcaption>Functional rectangular symbols with rising-edge clock triangles; the bubble marks the inverted output. Supply and active-low controls are omitted from this functional drawing; use the pin instructions above.</figcaption>
+      </figure>
+      <p><strong>Challenge:</strong> Redesign the circuit as a binary up counter. Compare the next-state equations and justify each change.</p>
+    </section>
+
+    <section id="shift">
+      <span class="eyebrow">LAB 04 &bull; DATA STORAGE</span><h2>Investigate a serial-in, parallel-out register</h2>
+      <p><strong>Objective:</strong> predict how bits move through a four-stage register. The display is ordered Q<sub>3</sub>Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub>; new bits enter Q<sub>0</sub>.</p>
+      <div class="simulator"><h3>Interactive four-bit shift register</h3>
+        <div class="controls"><label>Serial input <select id="shift-input"><option>0</option><option>1</option></select></label><button type="button" id="shift-clock">Clock ↑</button><button type="button" class="secondary" id="shift-reset">Clear register</button></div>
+        <p class="sim-result" id="shift-result" role="status" aria-live="polite">Q₃Q₂Q₁Q₀ = 0000. No clock edges yet.</p><p class="history" id="shift-history">States: 0000</p>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 230" role="img" aria-labelledby="shift-title shift-desc">
+          <title id="shift-title">Four-stage SIPO shift register</title><desc id="shift-desc">Serial input feeds D of the first of four rising-edge flip-flops. Q of each stage connects to D of the next. All four clocks are connected together.</desc>
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="95" y="45" width="100" height="100"/><rect x="255" y="45" width="100" height="100"/><rect x="415" y="45" width="100" height="100"/><rect x="575" y="45" width="100" height="100"/>
+            <path d="M30 75H95 M195 75H255 M355 75H415 M515 75H575 M675 75H730 M30 190H625 M145 190V145 M305 190V145 M465 190V145 M625 190V145 M138 145L145 135L152 145 M298 145L305 135L312 145 M458 145L465 135L472 145 M618 145L625 135L632 145"/>
+            <circle cx="145" cy="190" r="3" fill="currentColor"/><circle cx="305" cy="190" r="3" fill="currentColor"/><circle cx="465" cy="190" r="3" fill="currentColor"/>
+          </g>
+          <g fill="currentColor" font-family="system-ui" font-size="16"><text x="10" y="65">IN</text><text x="105" y="80">D</text><text x="164" y="80">Q₀</text><text x="265" y="80">D</text><text x="324" y="80">Q₁</text><text x="425" y="80">D</text><text x="484" y="80">Q₂</text><text x="585" y="80">D</text><text x="644" y="80">Q₃</text><text x="5" y="215">CLK</text></g>
+        </svg><figcaption>Functional four-stage SIPO circuit. All clock triangles share the same rising edge. Power and reset connections are omitted; add these from the selected devices' datasheets.</figcaption>
+      </figure>
+      <ol class="prose-list"><li>Draw four D flip-flops with a shared clock, Q<sub>0</sub> feeding D<sub>1</sub>, Q<sub>1</sub> feeding D<sub>2</sub> and Q<sub>2</sub> feeding D<sub>3</sub>. Connect the serial input to D<sub>0</sub>.</li><li>Clear the model, then enter 1, 0, 1, 1 on successive edges. Predict and check each state: 0001, 0010, 0101, 1011.</li><li>Build with two 74HC74 devices or an equivalent register selected with your lecturer. Identify all supply, clock, serial-data, reset and unused control pins from the datasheet. Tie unused inputs to defined levels; connect the clocks together and provide a defined reset.</li><li>Repeat the bit sequence physically, measuring all four Q outputs after each edge. Explain why all stages must use their old inputs at the same clock edge.</li></ol>
+    </section>
+
+    <section id="detector">
+      <span class="eyebrow">LAB 05 &bull; FINITE-STATE MACHINES</span><h2>Design a 101 sequence detector</h2>
+      <p><strong>Objective:</strong> design and test a Mealy detector, comparing overlapping and non-overlapping recognition.</p>
+      <div class="simulator"><h3>Interactive 101 detector</h3><p>Output shown is the Mealy result sampled for the input at the most recent edge.</p>
+        <div class="controls"><label>Mode <select id="det-mode"><option value="overlap">Overlap</option><option value="nonoverlap">Non-overlap</option></select></label><label>Input bit <select id="det-input"><option>0</option><option>1</option></select></label><button type="button" id="det-clock">Clock ↑</button><button type="button" class="secondary" id="det-reset">Reset detector</button></div>
+        <p class="sim-result" id="det-result" role="status" aria-live="polite">State A (no prefix). No sampled output yet.</p><p class="history" id="det-history">Input: — | Output: —</p>
+      </div>
+      <ol class="prose-list"><li>Draw the A, B and C state diagram and transition table from the specification before comparing with the <a href="notes.html#detectors">worked detector notes</a>. Reset is A; output is 1 only when input 1 completes 101.</li><li>Reset, select overlap and clock 1, 0, 1, 0, 1. Predict and check output 0, 0, 1, 0, 1. Reset and repeat in non-overlap mode: expected output 0, 0, 1, 0, 0. Test runs of repeated 0s and 1s too. Changing mode resets the model.</li><li>Assign A = 00, B = 01, C = 10. Specify a safe transition for unused state 11, then derive each D input and the output from a complete state/input table. Do not treat 11 as a don't-care if recovery to A is required.</li><li>Simulate the complete logic circuit in your centre's circuit simulator. Build it using a dual D flip-flop and the gates required by your own equations. Provide a clock, reset, input biasing and decoupling; use the actual IC datasheets to create a pin-assigned schematic. Test every state/input transition and recovery from 11 where practical.</li></ol>
+      <p><strong>Challenge:</strong> Explain why the live Mealy output may change as the input changes between clock edges, whereas the model displays the value sampled at the last edge.</p>
+    </section>
+    <p><a class="button" href="quiz.html">Check your understanding <span aria-hidden="true">&rarr;</span></a></p>
+  </main>
+  <footer><div class="container">Glasgow Clyde College &bull; HND Electronic Engineering &bull; Sequential Logic</div></footer>
+</body>
+</html>

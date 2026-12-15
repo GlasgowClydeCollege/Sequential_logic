@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Topic knowledge checks and a sequential logic revision quiz.">
+  <title>Quizzes | Sequential Logic</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="quiz.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <div class="brand"><span class="brand-title">Glasgow Clyde College</span><span class="brand-subtitle">HND Electronic Engineering &bull; Learning resources</span></div>
+    <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="notes.html">Student notes</a><a href="labs.html">Practical labs</a><a href="quiz.html" aria-current="page">Quizzes</a></nav>
+  </div></header>
+  <main id="main" class="container content article-page">
+    <span class="badge">Self-assessment &bull; Formative practice</span>
+    <h1>Knowledge checks &amp; revision</h1>
+    <p class="lead">Choose answers, check your reasoning and revisit the notes where needed. These quizzes are practice, not a formal assessment.</p>
+    <p>Answers are checked in your browser and are not saved or sent anywhere. You can change answers and check again.</p>
+    <noscript><div class="notice"><strong>JavaScript is required to run the quizzes.</strong><p>Enable JavaScript to load the questions.</p></div></noscript>
+    <section id="knowledge">
+      <span class="eyebrow">FOCUSED PRACTICE</span><h2>Topic knowledge checks</h2>
+      <p>Choose a topic. Changing it clears the current topic check.</p>
+      <label class="topic-label" for="topic">Topic
+        <select id="topic">
+          <option value="fundamentals">Fundamentals and latches</option>
+          <option value="flipflops">Clocked bistables and timing</option>
+          <option value="design">State-machine design</option>
+          <option value="generators">Generators and registers</option>
+          <option value="detectors">Sequence detectors</option>
+        </select>
+      </label>
+      <form class="quiz-shell" id="topic-quiz"><div id="topic-questions"></div><button type="submit">Check topic answers</button><button type="reset" class="secondary">Clear answers</button><p class="quiz-summary" id="topic-summary" role="status" aria-live="polite"></p></form>
+    </section>
+    <section id="revision">
+      <span class="eyebrow">MIXED PRACTICE</span><h2>Revision quiz</h2>
+      <p>Apply ideas from across the course. Each explanation appears after you check your answers.</p>
+      <form class="quiz-shell" id="revision-quiz"><div id="revision-questions"></div><button type="submit">Check revision answers</button><button type="reset" class="secondary">Clear answers</button><p class="quiz-summary" id="revision-summary" role="status" aria-live="polite"></p></form>
+    </section>
+    <p><a class="button" href="notes.html">Return to student notes <span aria-hidden="true">&rarr;</span></a></p>
+  </main>
+  <footer><div class="container">Glasgow Clyde College &bull; HND Electronic Engineering &bull; Sequential Logic</div></footer>
+</body>
+</html>

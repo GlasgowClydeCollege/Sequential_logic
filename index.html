@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="An HND Electronic Engineering learning hub for sequential logic, practical design and revision.">
+  <title>Sequential Logic | HND Electronic Engineering</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-title">Glasgow Clyde College</span>
+        <span class="brand-subtitle">HND Electronic Engineering &bull; Learning resources</span>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="notes.html">Student notes</a>
+        <a href="labs.html">Practical labs</a>
+        <a href="quiz.html">Quizzes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="overview">
+      <div class="container hero-inner">
+        <div>
+          <span class="badge">HND Electronic Engineering &bull; Digital systems</span>
+          <h1>Sequential Logic</h1>
+          <p class="hero-lead">From a single bit of memory to complete sequence generators and detectors.</p>
+          <p>Explore the theory, design methods and practical skills behind digital circuits whose outputs depend on both their inputs and their history.</p>
+          <a class="button" href="#learning-path">Explore the learning path <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="hero-diagram" role="img" aria-label="A sequential system combines inputs and stored state to produce outputs and a new state.">
+          <span class="diagram-label">THE SEQUENTIAL IDEA</span>
+          <div class="diagram-row"><span>Inputs</span><span aria-hidden="true">&rarr;</span><strong>Logic</strong><span aria-hidden="true">&rarr;</span><span>Outputs</span></div>
+          <div class="diagram-feedback" aria-hidden="true">&updownarrow;</div>
+          <div class="diagram-state">Stored state <small>memory of what came before</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container content">
+      <aside class="notice" aria-label="Start studying">
+        <strong>Start with the theory, then put it into practice</strong>
+        <p><a href="notes.html">Read the student notes</a>, explore the <a href="labs.html">interactive models and practical labs</a>, and check your understanding with the <a href="quiz.html">quizzes</a>.</p>
+      </aside>
+
+      <section id="learning-path">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">COURSE ROADMAP</span>
+            <h2>Your learning path</h2>
+          </div>
+          <p>Follow the journey from bistable fundamentals to the design and testing of sequential systems.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <span class="card-number">01</span>
+            <h3><a href="notes.html#latches">Foundations &amp; latches</a></h3>
+            <p>Review combinational and sequential logic, feedback, memory and the operation of SR latches.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">02</span>
+            <h3><a href="notes.html#flip-flops">Clocked bistables</a></h3>
+            <p>Explore D and JK bistables, clocking, characteristic behaviour and timing waveforms.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">03</span>
+            <h3><a href="notes.html#design">States &amp; design</a></h3>
+            <p>Translate a specification into state diagrams and tables; derive and simplify the logic required.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">04</span>
+            <h3><a href="notes.html#generators">Sequence generators</a></h3>
+            <p>Design, simulate, build and test circuits that move through a prescribed sequence of states.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">05</span>
+            <h3><a href="notes.html#registers">Shift registers</a></h3>
+            <p>Investigate how clocked bistables store and shift binary data through a register.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">06</span>
+            <h3><a href="notes.html#detectors">Sequence detectors</a></h3>
+            <p>Design and test state machines that recognise input patterns, including overlapping sequences.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="practical-work">
+        <span class="eyebrow">LEARN BY DOING</span>
+        <h2>From design to working circuit</h2>
+        <p class="section-intro">Connect analysis with browser-based simulation and hands-on breadboard work using standard logic ICs.</p>
+        <div class="steps">
+          <article><span>01</span><h3>Design</h3><p>Develop state diagrams, tables, equations and circuit schematics.</p></article>
+          <article><span>02</span><h3>Simulate</h3><p>Apply inputs and clocks, then compare observed behaviour with predictions.</p></article>
+          <article><span>03</span><h3>Build &amp; test</h3><p>Construct a circuit, record results and investigate differences from the design.</p></article>
+        </div>
+        <p class="safety"><strong>Practical safety:</strong> Follow your lecturer's instructions and the device datasheets. Switch off the supply before changing breadboard wiring.</p>
+        <p><a href="labs.html">Open the practical labs &rarr;</a></p>
+      </section>
+
+      <section id="revision">
+        <div class="revision-panel">
+          <div>
+            <span class="eyebrow">CHECK YOUR UNDERSTANDING</span>
+            <h2>Practise, reflect, revise</h2>
+            <p>Use knowledge checks and a mixed revision quiz to practise circuit behaviour and state-machine design techniques.</p>
+          </div>
+          <a class="button" href="quiz.html">Open quizzes &rarr;</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">Glasgow Clyde College &bull; HND Electronic Engineering &bull; Sequential Logic</div>
+  </footer>
+</body>
+</html>

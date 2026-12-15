@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="HND-level sequential logic notes, worked examples and diagrams.">
+  <title>Student Notes | Sequential Logic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <div class="brand"><span class="brand-title">Glasgow Clyde College</span><span class="brand-subtitle">HND Electronic Engineering &bull; Learning resources</span></div>
+    <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="notes.html" aria-current="page">Student notes</a><a href="labs.html">Practical labs</a><a href="quiz.html">Quizzes</a></nav>
+  </div></header>
+  <main id="main" class="container content article-page">
+    <span class="badge">HND Electronic Engineering &bull; Student notes</span>
+    <h1>Sequential logic: student notes</h1>
+    <p class="lead">Study memory, clocked devices and state-machine design, then apply the ideas in the <a href="labs.html">interactive and practical labs</a>.</p>
+    <nav class="contents" aria-label="On this page">
+      <a href="#fundamentals">1. Fundamentals</a><a href="#latches">2. Latches</a><a href="#flip-flops">3. Flip-flops</a><a href="#design">4. Design method</a><a href="#generators">5. Generators</a><a href="#detectors">6. Detectors</a><a href="#registers">7. Shift registers</a>
+    </nav>
+    <aside class="notice"><strong>Notation used here</strong><p><em>Q</em> is the present state, Q<sup>+</sup> the next state, X a don't-care, and an overbar or / prefix denotes an active-low or complemented signal. Clocked examples use rising edges unless stated otherwise.</p></aside>
+
+    <section id="fundamentals">
+      <span class="eyebrow">01 &bull; THE SEQUENTIAL MODEL</span><h2>Inputs, outputs and memory</h2>
+      <p>A combinational circuit's settled outputs depend on its present inputs. A sequential circuit also contains a <strong>state</strong>: information retained from earlier inputs. Its next state and outputs can be expressed as Q<sup>+</sup> = f(Q, X) and Y = g(Q, X). In a synchronous design, state changes are coordinated by a clock; in an asynchronous circuit, changes can propagate without waiting for a shared clock.</p>
+      <p>A <strong>Moore</strong> output depends on state alone. A <strong>Mealy</strong> output depends on state and current input, so it can change between clock edges. Clocking a Mealy output or otherwise qualifying it may be necessary if downstream circuitry needs a stable pulse.</p>
+      <div class="callout"><strong>Think it through:</strong> Two identical input patterns can produce different outputs when a circuit starts in different states. A combinational truth table alone cannot describe this behaviour.</div>
+    </section>
+
+    <section id="latches">
+      <span class="eyebrow">02 &bull; LEVEL-SENSITIVE MEMORY</span><h2>SR latches</h2>
+      <p>Cross-coupled gates can retain a bit through feedback. For a NOR latch with active-high S and R, setting S = 1 drives Q = 1; R = 1 resets Q = 0. With both inputs low, the previous state is held. S = R = 1 is forbidden: releasing both together can leave the final state unpredictable.</p>
+      <div class="table-wrap"><table><caption>Active-high NOR SR latch</caption><thead><tr><th>S</th><th>R</th><th>Behaviour</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>Hold previous state</td></tr><tr><td>1</td><td>0</td><td>Set Q = 1</td></tr><tr><td>0</td><td>1</td><td>Reset Q = 0</td></tr><tr><td>1</td><td>1</td><td>Forbidden; subsequent state may be indeterminate</td></tr></tbody></table></div>
+      <p>A cross-coupled NAND latch has <strong>active-low</strong> /S and /R: 0,1 sets; 1,0 resets; 1,1 holds; and 0,0 is forbidden. Do not mix the input polarities of the two circuits. A latch is level-sensitive: while its enable is active, a change at the input may affect the stored output without a clock edge.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 640 250" role="img" aria-labelledby="sr-title sr-desc">
+          <title id="sr-title">Cross-coupled NOR SR latch</title><desc id="sr-desc">Two rectangular NOR symbols with crossed feedback. Reset enters the upper gate, whose output is Q. Set enters the lower gate, whose output is Q bar.</desc>
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M75 65H230 M75 185H230 M350 80H545 M350 170H545 M402 80V115L200 155V155H230 M402 170V135L200 95H230"/>
+            <rect x="230" y="45" width="110" height="70"/><rect x="230" y="135" width="110" height="70"/>
+            <circle cx="345" cy="80" r="5"/><circle cx="345" cy="170" r="5"/>
+            <circle cx="402" cy="80" r="3" fill="currentColor"/><circle cx="402" cy="170" r="3" fill="currentColor"/>
+          </g>
+          <g fill="currentColor" font-size="18" font-family="system-ui"><text x="35" y="71">R</text><text x="35" y="191">S</text><text x="274" y="87">≥1</text><text x="274" y="177">≥1</text><text x="555" y="86">Q</text><text x="555" y="176">/Q</text></g>
+        </svg><figcaption>Functional rectangular-gate notation: ≥1 denotes OR and the output bubble denotes inversion. Feedback crossings are not connections unless a junction dot is shown.</figcaption>
+      </figure>
+    </section>
+
+    <section id="flip-flops">
+      <span class="eyebrow">03 &bull; CLOCKED DEVICES</span><h2>D and JK flip-flops</h2>
+      <p>A positive-edge-triggered flip-flop samples its inputs at a rising clock edge and holds its state between active edges. A D flip-flop implements Q<sup>+</sup> = D. A JK device can hold, set, reset or toggle; the table below describes the result at the active edge.</p>
+      <div class="table-wrap"><table><caption>JK characteristic and excitation tables</caption><thead><tr><th>J</th><th>K</th><th>Q<sup>+</sup></th><th>Required transition</th><th>J</th><th>K</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>Q (hold)</td><td>0 &rarr; 0</td><td>0</td><td>X</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0 &rarr; 1</td><td>1</td><td>X</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1 &rarr; 0</td><td>X</td><td>1</td></tr><tr><td>1</td><td>1</td><td>/Q (toggle)</td><td>1 &rarr; 1</td><td>X</td><td>0</td></tr></tbody></table></div>
+      <p>For JK, Q<sup>+</sup> = J/Q + /K Q, where juxtaposition means AND and + means OR. An excitation table works in the other direction: given the desired present-to-next transition, it shows allowable J and K values. Treat X as a design choice, not a physical floating input.</p>
+      <h3>Timing and asynchronous controls</h3>
+      <p>Data must be stable for the specified <strong>setup time</strong> before the active edge and <strong>hold time</strong> after it. Violations can cause metastability: the output may take an unpredictable time to settle. Propagation delay means Q changes after, not exactly at, the edge. Respect minimum clock pulse widths and consult the chosen device datasheet.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 650 265" role="img" aria-labelledby="timing-title timing-desc">
+          <title id="timing-title">Ideal D flip-flop timing</title><desc id="timing-desc">At four rising clock edges D is sampled as 1, 0, 1, 0. Q takes those same values at the edges and holds between them; propagation delay is omitted.</desc>
+          <g stroke="#64748b" stroke-width="1" stroke-dasharray="4 5"><path d="M140 40V225 M260 40V225 M380 40V225 M500 40V225"/></g>
+          <g fill="none" stroke="currentColor" stroke-width="2"><path d="M80 90H140V60H200V90H260V60H320V90H380V60H440V90H500V60H560V90H600"/><path d="M80 150H100V120H220V150H340V120H460V150H600"/><path d="M80 215H140V185H260V215H380V185H500V215H600"/></g>
+          <g fill="currentColor" font-family="system-ui" font-size="17"><text x="12" y="80">CLK</text><text x="27" y="140">D</text><text x="27" y="205">Q</text><text x="127" y="250">1</text><text x="247" y="250">2</text><text x="367" y="250">3</text><text x="487" y="250">4</text></g>
+        </svg><figcaption>Ideal rising-edge sampling. Dashed lines mark active edges; real Q transitions occur after a propagation delay. The data transitions shown leave a margin around each edge.</figcaption>
+      </figure>
+      <p>Asynchronous preset and clear act independently of the clock. Their polarity and permitted combinations are device-specific. Avoid simultaneous assertion if prohibited, and release reset in a controlled way consistent with recovery and removal timing. A switch may bounce: use a suitable debounced clock rather than assuming one press produces one edge.</p>
+    </section>
+
+    <section id="design">
+      <span class="eyebrow">04 &bull; DESIGN WORKFLOW</span><h2>From specification to hardware</h2>
+      <ol class="prose-list"><li>Define inputs, outputs, active clock edge, reset state and the desired sequence.</li><li>Draw a state diagram. For a detector, label each transition with input/output; distinguish Moore from Mealy outputs.</li><li>Assign binary codes, then construct the present-state/input to next-state/output table. Decide how unused states should recover.</li><li>Use D<sub>i</sub> = Q<sub>i</sub><sup>+</sup> for D devices, or use the JK excitation table. Minimise each input function using Boolean algebra or Karnaugh maps.</li><li>Draw a circuit with labelled nets and device pins, simulate all transitions including reset and unused states, then build and test against an independent test schedule.</li></ol>
+      <p>A Karnaugh map groups adjacent 1s in power-of-two rectangles, including wraparound. Groups can overlap; choose groups that cover all required 1s without including required 0s. Use an unused state as a don't-care only if its behaviour is genuinely unconstrained. If recovery is required, encode the recovery transitions before minimising.</p>
+      <div class="callout"><strong>Evidence to keep:</strong> specification, state diagram and table, equations, pin-assigned schematic, simulation waveforms, expected and measured results, and an explanation of discrepancies. Your lecturer determines current assessment requirements.</div>
+    </section>
+
+    <section id="generators">
+      <span class="eyebrow">05 &bull; GENERATING SEQUENCES</span><h2>Synchronous counters and generators</h2>
+      <p>A synchronous generator clocks all its flip-flops together. For a two-bit binary up counter, Q<sub>1</sub>Q<sub>0</sub> follows 00 &rarr; 01 &rarr; 10 &rarr; 11 &rarr; 00. The table directly yields D<sub>0</sub> = /Q<sub>0</sub> and D<sub>1</sub> = Q<sub>1</sub> XOR Q<sub>0</sub>. With JK devices, J<sub>0</sub> = K<sub>0</sub> = 1 and J<sub>1</sub> = K<sub>1</sub> = Q<sub>0</sub>.</p>
+      <div class="table-wrap"><table><caption>Two-bit synchronous binary up counter</caption><thead><tr><th>Present Q<sub>1</sub>Q<sub>0</sub></th><th>Next Q<sub>1</sub><sup>+</sup>Q<sub>0</sub><sup>+</sup></th><th>D<sub>1</sub></th><th>D<sub>0</sub></th></tr></thead><tbody><tr><td>00</td><td>01</td><td>0</td><td>1</td></tr><tr><td>01</td><td>10</td><td>1</td><td>0</td></tr><tr><td>10</td><td>11</td><td>1</td><td>1</td></tr><tr><td>11</td><td>00</td><td>0</td><td>0</td></tr></tbody></table></div>
+      <p>Sequence order matters: a different state diagram generally produces different equations. For example, 00 &rarr; 01 &rarr; 11 &rarr; 10 &rarr; 00 gives D<sub>1</sub> = Q<sub>0</sub> and D<sub>0</sub> = /Q<sub>1</sub>. Both are valid generators, but only the first is a binary up counter. The <a href="labs.html#generator">generator lab</a> implements the second sequence.</p>
+    </section>
+
+    <section id="detectors">
+      <span class="eyebrow">06 &bull; RECOGNISING PATTERNS</span><h2>Sequence detectors</h2>
+      <p>A detector remembers the useful prefix of an incoming bit stream. Consider a Mealy detector for <code>101</code>. State A means no useful prefix, B means the latest useful prefix is <code>1</code>, and C means it is <code>10</code>. Each row below shows <strong>next state / output</strong>.</p>
+      <div class="table-wrap"><table><caption>Mealy 101 detector; output is 1 on the completing input</caption><thead><tr><th>Present state</th><th>Input 0</th><th>Input 1, overlap</th><th>Input 1, non-overlap</th></tr></thead><tbody><tr><td>A</td><td>A / 0</td><td>B / 0</td><td>B / 0</td></tr><tr><td>B</td><td>C / 0</td><td>B / 0</td><td>B / 0</td></tr><tr><td>C</td><td>A / 0</td><td>B / 1</td><td>A / 1</td></tr></tbody></table></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 230" role="img" aria-labelledby="fsm-title fsm-desc">
+          <title id="fsm-title">Overlapping 101 detector state diagram</title><desc id="fsm-desc">A goes to B on 1, B goes to C on 0, C goes to B with output 1 on input 1, C returns to A on 0. A loops on 0 and B loops on 1; all other outputs are zero.</desc>
+          <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs>
+          <g fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)"><path d="M30 120H90"/><path d="M150 120H300"/><path d="M360 120H510"/><path d="M515 145Q435 205 355 145"/><path d="M515 155Q335 245 145 155"/><path d="M105 92C50 10 190 10 135 92"/><path d="M315 92C260 10 400 10 345 92"/></g>
+          <g fill="#1e293b" stroke="currentColor" stroke-width="2"><circle cx="120" cy="120" r="30"/><circle cx="330" cy="120" r="30"/><circle cx="540" cy="120" r="30"/></g>
+          <g fill="currentColor" font-family="system-ui" font-size="17"><text x="114" y="126">A</text><text x="324" y="126">B</text><text x="534" y="126">C</text><text x="92" y="38">0/0</text><text x="302" y="38">1/0</text><text x="205" y="110">1/0</text><text x="415" y="110">0/0</text><text x="420" y="183">1/1</text><text x="308" y="220">0/0</text></g>
+        </svg><figcaption>Overlapping Mealy detector; labels are input/output. Reset begins at A.</figcaption>
+      </figure>
+      <p>With overlap, input <code>10101</code> gives output <code>00101</code>: the final 1 of the first match starts the next. Without overlap it gives <code>00100</code>, because the detector returns to A after a match. A real Mealy output responds to both state and input; the lab records it at each clock edge for easier comparison.</p>
+      <h3>Worked D-input design with recovery</h3>
+      <p>Assign A = 00, B = 01 and C = 10, with unused state 11 returning to A for either input. Let the input be X. For the overlapping detector, the complete table gives D<sub>1</sub> = /Q<sub>1</sub> Q<sub>0</sub> /X, D<sub>0</sub> = X(/Q<sub>1</sub> + /Q<sub>0</sub>), and Y = Q<sub>1</sub> /Q<sub>0</sub> X. For instance, D<sub>1</sub> is 1 only for present state B with X = 0, so that single minterm cannot be grouped further. D<sub>0</sub> is 1 for X = 1 in A, B and C, but not in 11; the two groups yield /Q<sub>1</sub>X and /Q<sub>0</sub>X.</p>
+      <p>For non-overlap, only the C, X = 1 transition changes: D<sub>0</sub> becomes /Q<sub>1</sub>X. D<sub>1</sub> and Y remain as above. Check both choices for every state and input, including 11; these equations force its next state to 00.</p>
+    </section>
+
+    <section id="registers">
+      <span class="eyebrow">EXTENSION &bull; DATA MOVEMENT</span><h2>Shift registers</h2>
+      <p>Connect D inputs to the preceding stage's Q output and clock the stages together. A serial-in, parallel-out (SIPO) register captures one input bit per clock and exposes all stored bits. For four stages, Q<sub>0</sub><sup>+</sup> = input, Q<sub>1</sub><sup>+</sup> = Q<sub>0</sub>, Q<sub>2</sub><sup>+</sup> = Q<sub>1</sub> and Q<sub>3</sub><sup>+</sup> = Q<sub>2</sub>. All right-hand sides use the <em>old</em> state at the edge.</p>
+      <p>Other arrangements include serial-in serial-out, parallel-in serial-out and parallel-in parallel-out. Parallel loading, output latching and shift direction depend on the actual device; check its timing diagram and control pins rather than assuming all registers behave alike.</p>
+      <p><a class="button" href="labs.html">Continue to the practical labs <span aria-hidden="true">&rarr;</span></a></p>
+    </section>
+  </main>
+  <footer><div class="container">Glasgow Clyde College &bull; HND Electronic Engineering &bull; Sequential Logic</div></footer>
+</body>
+</html>
